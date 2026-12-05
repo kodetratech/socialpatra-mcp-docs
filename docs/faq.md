@@ -26,7 +26,7 @@ No. Connecting and disconnecting social accounts needs a sign-in popup on each p
 
 ## Can it edit or delete a post that is already published?
 
-No. There is no tool for that. The assistant can create and schedule posts, read their status, and check whether a failed target actually went live. To change or remove a published post, use the SocialPatra web app or the social platform itself. Scheduled and draft posts are also managed in the web app.
+No. There is no tool for that. The assistant can create and schedule posts, read their status, and check whether a failed target actually went live. To change or remove a published post, use the SocialPatra web app or the social platform itself. A draft or scheduled post can be changed by the assistant (`update_post`), moved to a new time (`reschedule_post`) or published at once (`publish_post_now`); deleting one is done in the web app.
 
 ## Does MCP cost extra?
 
