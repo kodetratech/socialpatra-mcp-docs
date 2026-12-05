@@ -85,7 +85,7 @@ Ask: "Use SocialPatra: who am I?" The assistant calls `whoami` and shows your wo
 
 ## Tools
 
-15 tools. Full detail is in [docs/tools.md](docs/tools.md).
+19 tools. Full detail is in [docs/tools.md](docs/tools.md).
 
 | Tool | What it does | Scope needed |
 |---|---|---|
@@ -98,9 +98,13 @@ Ask: "Use SocialPatra: who am I?" The assistant calls `whoami` and shows your wo
 | `create_media_upload_link` | Makes a 15 minute page where you drop a file | `media:upload` |
 | `get_media_upload` | Returns the URLs of files dropped on that page | `media:upload` |
 | `list_drafts` | Lists draft posts | `posts:read` |
+| `list_scheduled_posts` | Lists scheduled posts that have not gone out yet, soonest first | `posts:read` |
 | `get_top_performing_posts` | Lists best posts by engagement | `posts:read` |
 | `get_post_status` | Shows live per-platform status of a post | `posts:read` |
 | `verify_post_platform` | Checks whether a failed post target is actually live | `posts:write` |
+| `reschedule_post` | Moves a scheduled post to a new time, or puts a draft on the schedule | `posts:write` |
+| `update_post` | Changes the text, title, link, media or tags of a draft or scheduled post | `posts:read` and `posts:write` |
+| `publish_post_now` | Publishes an existing draft or scheduled post now | `posts:write` |
 | `get_analytics_dashboard` | Returns workspace metrics for a date range | `analytics:read` |
 | `search_content_library` | Searches reusable content and templates | `content:read` |
 | `save_to_content_library` | Saves a plan, report or snippet for reuse | `content:write` |

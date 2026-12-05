@@ -16,8 +16,8 @@ Your SocialPatra password is never shared with the assistant.
 |---|---|---|
 | `connections:read` | View your connected social accounts | `list_connections`, `check_connection_health` |
 | `analytics:read` | View your analytics | `get_analytics_dashboard` |
-| `posts:read` | View your posts and drafts | `list_drafts`, `get_top_performing_posts`, `get_post_status` |
-| `posts:write` | Create and schedule posts | `create_post`, `verify_post_platform` |
+| `posts:read` | View your posts and drafts | `list_drafts`, `list_scheduled_posts`, `get_top_performing_posts`, `get_post_status`, `update_post` (together with `posts:write`) |
+| `posts:write` | Create and schedule posts | `create_post`, `verify_post_platform`, `reschedule_post`, `update_post` (together with `posts:read`), `publish_post_now` |
 | `media:upload` | Attach media to posts | `create_post` (together with `posts:write`), `import_media`, `upload_media`, `create_media_upload_link`, `get_media_upload` |
 | `content:read` | View your content library | `search_content_library` |
 | `content:write` | Save items to your content library | `save_to_content_library` |

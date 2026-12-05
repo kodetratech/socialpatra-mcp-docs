@@ -1,6 +1,6 @@
 # Tools reference
 
-The server exposes 15 tools. Each tool needs the scope shown. You grant scopes on the consent page when you connect. All tools act on the one workspace you approved.
+The server exposes 19 tools. Each tool needs the scope shown. You grant scopes on the consent page when you connect. All tools act on the one workspace you approved.
 
 Results come back to the assistant as JSON text. Common errors, in plain words:
 
@@ -105,6 +105,15 @@ Scope: `posts:read`. Read-only.
 Example: "Show my newest drafts."
 Errors: missing scope.
 
+## list_scheduled_posts
+
+Purpose: list your scheduled posts that have not gone out yet, soonest first.
+Inputs: `page` (number, optional, default 1), `pageSize` (number, optional, default 20, max 100), `from` (date and time, optional, lower bound of the scheduled time), `to` (date and time, optional, upper bound of the scheduled time).
+Output: one entry per target account, so a post going to three accounts appears three times with the same post id. Each entry includes a text preview and an approval status.
+Scope: `posts:read`. Read-only.
+Example: "What is scheduled for this week?"
+Errors: missing scope.
+
 ## get_top_performing_posts
 
 Purpose: list your best published posts, ranked by likes, comments, shares and clicks together.
@@ -131,6 +140,46 @@ Output: an outcome of found, absent, inconclusive, unsupported or user_confirmed
 Scope: `posts:write`. Contacts platforms.
 Example: "The Mastodon target failed. Check if it is really not posted."
 Errors: only failed targets can be verified, so another status returns a conflict error; missing scope.
+
+## reschedule_post
+
+Purpose: move a scheduled post to a new time, or put a draft on the schedule.
+Inputs:
+- `postId` (text, required). From `list_scheduled_posts`, `list_drafts`, `create_post` or `get_post_status`.
+- `schedule` (date and time, required). The new time, in the future, ISO 8601, for example `2026-06-15T14:30:00Z`.
+
+Output: the post after the change.
+Scope: `posts:write`. Writes.
+Example: "Move my Friday LinkedIn post to Monday at 9:00."
+Errors: the time is not in the future; missing scope; post not found.
+
+## update_post
+
+Purpose: change the text, title, link, media or tags of a draft or scheduled post. The schedule stays as it is (use `reschedule_post` for the time).
+Inputs:
+- `postId` (text, required). From `list_scheduled_posts`, `list_drafts`, `create_post` or `get_post_status`.
+- `content` (text, optional). New post text for every account.
+- `title` (text, optional). New title, used by blog-style platforms.
+- `url` (link, optional). New link to attach.
+- `mediaUrls` (list of links, optional). New full list of image or video URLs. Replaces the current list.
+- `tags` (list of text, optional). New full list of internal tags. Replaces the current list.
+- `applyToAllAccounts` (boolean, optional). When true, a new `content` replaces per-account text variants.
+
+At least one of `content`, `title`, `url`, `mediaUrls` or `tags` is needed.
+
+Output: the post after the change.
+Scope: `posts:read` and `posts:write`, both required. Writes.
+Example: "Change the text of my scheduled post to add the new launch date."
+Errors: no field given; a post that is publishing or published is refused; thread, carousel and poll posts, and posts with a TikTok account, are refused for these changes; a `content` change on a post with per-account text needs `applyToAllAccounts`; missing scope.
+
+## publish_post_now
+
+Purpose: publish an existing draft or scheduled post now, to the accounts already chosen for it.
+Inputs: `postId` (text, required). From `list_drafts`, `list_scheduled_posts`, `create_post` or `get_post_status`.
+Output: the post status after the publish request.
+Scope: `posts:write`. Writes and publishes, contacts platforms.
+Example: "Publish my draft about the spring sale now."
+Errors: post not found; missing scope. A workspace approval rule may hold the post for review instead of publishing it.
 
 ## get_analytics_dashboard
 
